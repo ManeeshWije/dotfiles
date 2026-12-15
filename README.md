@@ -2,7 +2,7 @@
 
 - Programs in my daily workflow:
   - [nixos](https://github.com/ManeeshWije/nix-config)
-  - niri
+  - umbriel
   - noctalia
   - zsh
   - ghostty

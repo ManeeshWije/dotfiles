@@ -8,8 +8,6 @@ export VISUAL="nvim"
 export HISTFILE=~/.zsh_history
 export HISTSIZE=10000
 export SAVEHIST=10000
-export GOPATH=$HOME/go
-export GOBIN=$GOPATH/bin
 
 setopt appendhistory
 setopt sharehistory
@@ -47,19 +45,13 @@ alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias sd='cd "$(find "$HOME" -maxdepth 7 -type d | fzf || echo "$PWD")"'
 alias sf='file=$(find "$HOME" -maxdepth 7 -type f | fzf) && [ -n "$file" ] && xdg-open "$file"'
-alias o="xdg-open"
-alias air='$(go env GOPATH)/bin/air'
 alias y="yazi"
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
     fpath+=("$(brew --prefix)/share/zsh/site-functions")
     export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
-    export PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin/:/Users/maneesh/Library/Python/3.11/bin:/opt/homebrew/opt/postgresql@15/bin:/Users/maneesh/.config/scripts/"
+    export PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin/:/Users/maneesh/Library/Python/3.11/bin:/opt/homebrew/opt/postgresql@15/"
     export NODE_EXTRA_CA_CERTS="$HOME/Library/Application Support/mkcert/rootCA.pem"
-fi
-
-if [[ "$OSTYPE" == "linux-gnu"* ]]; then
-    export PATH="$HOME/.config/scripts:$HOME/.cargo/env:$HOME/.dotnet/tools:/usr/local/go/bin:$HOME/.local/bin:$PATH:$HOME/go/bin"
 fi
 
 path=("${(@)path:#${ASDF_DATA_DIR:-$HOME/.asdf}/shims}" "${ASDF_DATA_DIR:-$HOME/.asdf}/shims")
