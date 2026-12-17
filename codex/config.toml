@@ -1,5 +1,0 @@
-[tui]
-vim_mode_default = true
-
-[tui.keymap.global]
-open_agents = ["<", "shift-<"]
